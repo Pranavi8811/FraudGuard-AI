@@ -1,0 +1,460 @@
+{
+  "dataset_name": "Sparkov Credit Card Transactions (credit_card_transactions.parquet)",
+  "total_transactions": 1296675,
+  "fraud_transactions": 7506,
+  "normal_transactions": 1289169,
+  "fraud_rate_pct": 0.5789,
+  "date_range": {
+    "start": "2019-01-01 00:00:18",
+    "end": "2020-06-21 12:13:37"
+  },
+  "amount_stats": {
+    "Legitimate": {
+      "mean": 67.67,
+      "median": 47.28,
+      "p75": 82.54,
+      "p95": 189.9,
+      "max": 28948.9
+    },
+    "Fraud": {
+      "mean": 531.32,
+      "median": 396.5,
+      "p75": 900.88,
+      "p95": 1083.99,
+      "max": 1376.04
+    }
+  },
+  "fraud_by_category": [
+    {
+      "category": "shopping_net",
+      "total": 97543,
+      "fraud": 1713,
+      "avg_amount": 88.42,
+      "fraud_rate_pct": 1.756,
+      "label": "Shopping (Online)",
+      "channel": "Online"
+    },
+    {
+      "category": "misc_net",
+      "total": 63287,
+      "fraud": 915,
+      "avg_amount": 80.87,
+      "fraud_rate_pct": 1.446,
+      "label": "Miscellaneous (Online)",
+      "channel": "Online"
+    },
+    {
+      "category": "grocery_pos",
+      "total": 123638,
+      "fraud": 1743,
+      "avg_amount": 116.96,
+      "fraud_rate_pct": 1.41,
+      "label": "Grocery (In-Store)",
+      "channel": "In-Store"
+    },
+    {
+      "category": "shopping_pos",
+      "total": 116672,
+      "fraud": 843,
+      "avg_amount": 79.78,
+      "fraud_rate_pct": 0.723,
+      "label": "Shopping (In-Store)",
+      "channel": "In-Store"
+    },
+    {
+      "category": "gas_transport",
+      "total": 131659,
+      "fraud": 618,
+      "avg_amount": 63.43,
+      "fraud_rate_pct": 0.469,
+      "label": "Gas & Transport",
+      "channel": "In-Store"
+    },
+    {
+      "category": "misc_pos",
+      "total": 79655,
+      "fraud": 250,
+      "avg_amount": 62.89,
+      "fraud_rate_pct": 0.314,
+      "label": "Miscellaneous (In-Store)",
+      "channel": "In-Store"
+    },
+    {
+      "category": "grocery_net",
+      "total": 45452,
+      "fraud": 134,
+      "avg_amount": 53.67,
+      "fraud_rate_pct": 0.295,
+      "label": "Grocery (Online)",
+      "channel": "Online"
+    },
+    {
+      "category": "travel",
+      "total": 40507,
+      "fraud": 116,
+      "avg_amount": 111.5,
+      "fraud_rate_pct": 0.286,
+      "label": "Travel",
+      "channel": "In-Store"
+    },
+    {
+      "category": "entertainment",
+      "total": 94014,
+      "fraud": 233,
+      "avg_amount": 64.21,
+      "fraud_rate_pct": 0.248,
+      "label": "Entertainment",
+      "channel": "In-Store"
+    },
+    {
+      "category": "personal_care",
+      "total": 90758,
+      "fraud": 220,
+      "avg_amount": 47.97,
+      "fraud_rate_pct": 0.242,
+      "label": "Personal Care",
+      "channel": "In-Store"
+    },
+    {
+      "category": "kids_pets",
+      "total": 113035,
+      "fraud": 239,
+      "avg_amount": 57.54,
+      "fraud_rate_pct": 0.211,
+      "label": "Kids & Pets",
+      "channel": "In-Store"
+    },
+    {
+      "category": "food_dining",
+      "total": 91461,
+      "fraud": 151,
+      "avg_amount": 51.09,
+      "fraud_rate_pct": 0.165,
+      "label": "Food & Dining",
+      "channel": "In-Store"
+    },
+    {
+      "category": "home",
+      "total": 123115,
+      "fraud": 198,
+      "avg_amount": 58.27,
+      "fraud_rate_pct": 0.161,
+      "label": "Home & Furnishings",
+      "channel": "In-Store"
+    },
+    {
+      "category": "health_fitness",
+      "total": 85879,
+      "fraud": 133,
+      "avg_amount": 54.18,
+      "fraud_rate_pct": 0.155,
+      "label": "Health & Fitness",
+      "channel": "In-Store"
+    }
+  ],
+  "fraud_by_hour": [
+    {
+      "hour": 0,
+      "total": 42502,
+      "fraud": 635,
+      "fraud_rate_pct": 1.494
+    },
+    {
+      "hour": 1,
+      "total": 42869,
+      "fraud": 658,
+      "fraud_rate_pct": 1.535
+    },
+    {
+      "hour": 2,
+      "total": 42656,
+      "fraud": 625,
+      "fraud_rate_pct": 1.465
+    },
+    {
+      "hour": 3,
+      "total": 42769,
+      "fraud": 609,
+      "fraud_rate_pct": 1.424
+    },
+    {
+      "hour": 4,
+      "total": 41863,
+      "fraud": 46,
+      "fraud_rate_pct": 0.11
+    },
+    {
+      "hour": 5,
+      "total": 42171,
+      "fraud": 60,
+      "fraud_rate_pct": 0.142
+    },
+    {
+      "hour": 6,
+      "total": 42300,
+      "fraud": 40,
+      "fraud_rate_pct": 0.095
+    },
+    {
+      "hour": 7,
+      "total": 42203,
+      "fraud": 56,
+      "fraud_rate_pct": 0.133
+    },
+    {
+      "hour": 8,
+      "total": 42505,
+      "fraud": 49,
+      "fraud_rate_pct": 0.115
+    },
+    {
+      "hour": 9,
+      "total": 42185,
+      "fraud": 47,
+      "fraud_rate_pct": 0.111
+    },
+    {
+      "hour": 10,
+      "total": 42271,
+      "fraud": 40,
+      "fraud_rate_pct": 0.095
+    },
+    {
+      "hour": 11,
+      "total": 42082,
+      "fraud": 42,
+      "fraud_rate_pct": 0.1
+    },
+    {
+      "hour": 12,
+      "total": 65257,
+      "fraud": 67,
+      "fraud_rate_pct": 0.103
+    },
+    {
+      "hour": 13,
+      "total": 65314,
+      "fraud": 80,
+      "fraud_rate_pct": 0.122
+    },
+    {
+      "hour": 14,
+      "total": 64885,
+      "fraud": 86,
+      "fraud_rate_pct": 0.133
+    },
+    {
+      "hour": 15,
+      "total": 65391,
+      "fraud": 79,
+      "fraud_rate_pct": 0.121
+    },
+    {
+      "hour": 16,
+      "total": 65726,
+      "fraud": 76,
+      "fraud_rate_pct": 0.116
+    },
+    {
+      "hour": 17,
+      "total": 65450,
+      "fraud": 78,
+      "fraud_rate_pct": 0.119
+    },
+    {
+      "hour": 18,
+      "total": 66051,
+      "fraud": 81,
+      "fraud_rate_pct": 0.123
+    },
+    {
+      "hour": 19,
+      "total": 65508,
+      "fraud": 81,
+      "fraud_rate_pct": 0.124
+    },
+    {
+      "hour": 20,
+      "total": 65098,
+      "fraud": 62,
+      "fraud_rate_pct": 0.095
+    },
+    {
+      "hour": 21,
+      "total": 65533,
+      "fraud": 74,
+      "fraud_rate_pct": 0.113
+    },
+    {
+      "hour": 22,
+      "total": 66982,
+      "fraud": 1931,
+      "fraud_rate_pct": 2.883
+    },
+    {
+      "hour": 23,
+      "total": 67104,
+      "fraud": 1904,
+      "fraud_rate_pct": 2.837
+    }
+  ],
+  "fraud_by_day": [
+    {
+      "day_of_week": 0,
+      "total": 254282,
+      "fraud": 1182,
+      "day_name": "Monday",
+      "fraud_rate_pct": 0.465
+    },
+    {
+      "day_of_week": 1,
+      "total": 160227,
+      "fraud": 935,
+      "day_name": "Tuesday",
+      "fraud_rate_pct": 0.584
+    },
+    {
+      "day_of_week": 2,
+      "total": 131073,
+      "fraud": 859,
+      "day_name": "Wednesday",
+      "fraud_rate_pct": 0.655
+    },
+    {
+      "day_of_week": 3,
+      "total": 147285,
+      "fraud": 1008,
+      "day_name": "Thursday",
+      "fraud_rate_pct": 0.684
+    },
+    {
+      "day_of_week": 4,
+      "total": 152272,
+      "fraud": 1079,
+      "day_name": "Friday",
+      "fraud_rate_pct": 0.709
+    },
+    {
+      "day_of_week": 5,
+      "total": 200957,
+      "fraud": 1227,
+      "day_name": "Saturday",
+      "fraud_rate_pct": 0.611
+    },
+    {
+      "day_of_week": 6,
+      "total": 250579,
+      "fraud": 1216,
+      "day_name": "Sunday",
+      "fraud_rate_pct": 0.485
+    }
+  ],
+  "online_vs_instore": [
+    {
+      "channel": "In-Store",
+      "total": 1090393,
+      "fraud": 4744,
+      "fraud_rate_pct": 0.435,
+      "avg_amount": 68.82
+    },
+    {
+      "channel": "Online",
+      "total": 206282,
+      "fraud": 2762,
+      "fraud_rate_pct": 1.339,
+      "avg_amount": 78.45
+    }
+  ],
+  "top_states": [
+    {
+      "state": "AK",
+      "total": 2120,
+      "fraud": 36,
+      "fraud_rate_pct": 1.698
+    },
+    {
+      "state": "NV",
+      "total": 5607,
+      "fraud": 47,
+      "fraud_rate_pct": 0.838
+    },
+    {
+      "state": "CO",
+      "total": 13880,
+      "fraud": 113,
+      "fraud_rate_pct": 0.814
+    },
+    {
+      "state": "OR",
+      "total": 18597,
+      "fraud": 149,
+      "fraud_rate_pct": 0.801
+    },
+    {
+      "state": "TN",
+      "total": 17554,
+      "fraud": 140,
+      "fraud_rate_pct": 0.798
+    },
+    {
+      "state": "NE",
+      "total": 24168,
+      "fraud": 180,
+      "fraud_rate_pct": 0.745
+    },
+    {
+      "state": "ME",
+      "total": 16505,
+      "fraud": 119,
+      "fraud_rate_pct": 0.721
+    },
+    {
+      "state": "NH",
+      "total": 8278,
+      "fraud": 59,
+      "fraud_rate_pct": 0.713
+    },
+    {
+      "state": "OH",
+      "total": 46480,
+      "fraud": 321,
+      "fraud_rate_pct": 0.691
+    },
+    {
+      "state": "KS",
+      "total": 22996,
+      "fraud": 156,
+      "fraud_rate_pct": 0.678
+    },
+    {
+      "state": "VA",
+      "total": 29250,
+      "fraud": 198,
+      "fraud_rate_pct": 0.677
+    },
+    {
+      "state": "NY",
+      "total": 83501,
+      "fraud": 555,
+      "fraud_rate_pct": 0.665
+    },
+    {
+      "state": "SC",
+      "total": 29190,
+      "fraud": 193,
+      "fraud_rate_pct": 0.661
+    },
+    {
+      "state": "FL",
+      "total": 42671,
+      "fraud": 281,
+      "fraud_rate_pct": 0.659
+    },
+    {
+      "state": "MN",
+      "total": 31714,
+      "fraud": 207,
+      "fraud_rate_pct": 0.653
+    }
+  ]
+}
