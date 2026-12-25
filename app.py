@@ -533,6 +533,7 @@ with st.sidebar:
             "Model Performance",
         ],
         label_visibility="collapsed",
+        key="fraudguard_page",
     )
     st.divider()
     st.caption("Privacy Notice: Card numbers, CVV, PIN, and OTP are never collected.")
@@ -542,13 +543,257 @@ with st.sidebar:
 # =============================================================================
 
 if page == "Overview":
-    render_header(
-        "Executive Risk Overview",
-        "Monitor live transaction scoring, inspect suspicious activity, and explore credit card fraud trends.",
+    st.markdown(
+        """
+        <style>
+        .fg-home-hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(2rem, 5vw, 4.5rem);
+            margin: 0 0 2rem;
+            border: 1px solid rgba(45, 212, 191, 0.22);
+            border-radius: 24px;
+            background:
+                radial-gradient(ellipse at 86% 16%, rgba(20, 184, 166, 0.20), transparent 34%),
+                linear-gradient(125deg, #132943 0%, #0E1B30 58%, #0B2631 100%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+        }
+        .fg-home-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            border: 1px solid rgba(45, 212, 191, 0.28);
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.18);
+            color: #5EEAD4;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+        }
+        .fg-home-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2DD4BF;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.8);
+        }
+        .fg-home-hero h1 {
+            max-width: 850px;
+            margin: 1.35rem 0 0.8rem;
+            color: #F8FAFC;
+            font-size: clamp(2.4rem, 5.3vw, 4.4rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 1.04;
+        }
+        .fg-home-hero h1 span {
+            color: #5EEAD4;
+        }
+        .fg-home-hero p {
+            max-width: 690px;
+            margin: 0;
+            color: #B6C5D8;
+            font-size: clamp(1rem, 1.5vw, 1.16rem);
+            line-height: 1.75;
+        }
+        .fg-home-section {
+            margin: 2.8rem 0 1.2rem;
+        }
+        .fg-home-kicker {
+            margin-bottom: 0.45rem;
+            color: #2DD4BF;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .fg-home-section h2 {
+            margin: 0;
+            color: #F8FAFC;
+            font-size: clamp(1.55rem, 2.5vw, 2rem);
+            font-weight: 750;
+            letter-spacing: -0.025em;
+        }
+        .fg-home-section p {
+            max-width: 800px;
+            margin: 0.65rem 0 0;
+            color: #9FB0C5;
+            line-height: 1.75;
+        }
+        .fg-home-stat-grid, .fg-home-feature-grid, .fg-home-step-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .fg-home-stat-grid {
+            margin: 1.6rem 0 2.5rem;
+        }
+        .fg-home-stat {
+            min-width: 0;
+            padding: 1.15rem;
+            border: 1px solid #243957;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #14243B, #0F1C2F);
+        }
+        .fg-home-stat-label {
+            color: #94A3B8;
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .fg-home-stat-value {
+            margin: 0.45rem 0 0.3rem;
+            color: #F8FAFC;
+            font-size: clamp(1.25rem, 2vw, 1.8rem);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+        .fg-home-stat-note {
+            color: #7488A1;
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+        .fg-home-feature-grid, .fg-home-step-grid {
+            margin-bottom: 2rem;
+        }
+        .fg-home-card {
+            height: 100%;
+            min-height: 185px;
+            padding: 1.35rem;
+            border: 1px solid #253B57;
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(20, 36, 59, 0.96), rgba(13, 27, 45, 0.96));
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+            transition: transform 160ms ease, border-color 160ms ease;
+        }
+        .fg-home-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(45, 212, 191, 0.55);
+        }
+        .fg-home-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 1rem;
+            place-items: center;
+            border: 1px solid rgba(45, 212, 191, 0.22);
+            border-radius: 13px;
+            background: rgba(13, 148, 136, 0.16);
+            color: #5EEAD4;
+            font-size: 1.15rem;
+        }
+        .fg-home-card h3 {
+            margin: 0 0 0.45rem;
+            color: #F1F5F9;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .fg-home-card p {
+            margin: 0;
+            color: #96A9BF;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+        .fg-home-step {
+            position: relative;
+            height: 100%;
+            min-height: 155px;
+            padding: 1.2rem;
+            border: 1px solid #233A55;
+            border-radius: 16px;
+            background: rgba(16, 31, 51, 0.82);
+        }
+        .fg-home-step-number {
+            margin-bottom: 0.9rem;
+            color: #2DD4BF;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+        .fg-home-step h3 {
+            margin: 0 0 0.45rem;
+            color: #F1F5F9;
+            font-size: 0.98rem;
+        }
+        .fg-home-step p {
+            margin: 0;
+            color: #96A9BF;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .fg-home-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1.1rem;
+        }
+        .fg-home-tech span {
+            padding: 9px 13px;
+            border: 1px solid #29415D;
+            border-radius: 999px;
+            background: rgba(19, 37, 61, 0.8);
+            color: #D6E2EF;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .fg-home-footer {
+            margin-top: 3.2rem;
+            padding: 1.25rem 1.4rem;
+            border: 1px solid rgba(245, 158, 11, 0.20);
+            border-radius: 15px;
+            background: linear-gradient(100deg, rgba(120, 71, 13, 0.15), rgba(17, 30, 50, 0.78));
+            color: #B8C6D7;
+            font-size: 0.84rem;
+            line-height: 1.7;
+        }
+        .fg-home-footer strong {
+            color: #FCD34D;
+        }
+        @media (max-width: 1200px) {
+            .fg-home-stat-grid, .fg-home-feature-grid, .fg-home-step-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .fg-home-hero {
+                padding: 1.7rem 1.3rem;
+                border-radius: 18px;
+            }
+            .fg-home-stat-grid, .fg-home-feature-grid, .fg-home-step-grid {
+                grid-template-columns: 1fr;
+            }
+            .fg-home-card, .fg-home-step {
+                min-height: auto;
+            }
+        }
+        </style>
+        <section class="fg-home-hero">
+            <div class="fg-home-eyebrow"><span class="fg-home-dot"></span> FraudGuard AI &nbsp;·&nbsp; Transaction Risk Intelligence</div>
+            <h1>Smarter Fraud Detection.<br><span>Safer Transactions.</span></h1>
+            <p>
+                Make every transaction easier to understand. FraudGuard AI combines machine learning,
+                real-time risk scoring, and transparent explanations to help teams identify suspicious
+                activity and make informed review decisions.
+            </p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    def navigate_to_transaction_analyzer() -> None:
+        st.session_state["fraudguard_page"] = "Transaction Analyzer"
+
+    st.button(
+        "Get Started",
+        type="primary",
+        key="overview_get_started",
+        on_click=navigate_to_transaction_analyzer,
     )
 
     ok_analytics, analytics_payload = api_get("/analytics")
-    ok_history, history_payload = api_get("/history", params={"limit": 100})
 
     if not ok_analytics:
         backend_offline_banner(str(analytics_payload))
@@ -557,129 +802,125 @@ if page == "Overview":
     ds_stats = analytics_payload["dataset_analytics"]
     live_sum = analytics_payload["live_history_summary"]
 
-    render_kpi_grid(
-        [
-            (
-                "Dataset Transactions",
-                f"{ds_stats['total_transactions']:,}",
-                "Sparkov training & evaluation corpus",
-            ),
-            (
-                "Historical Fraud Rate",
-                f"{ds_stats['fraud_rate_pct']:.3f}%",
-                f"{ds_stats['fraud_transactions']:,} fraudulent records",
-            ),
-            (
-                "Analyzed (Live DB)",
-                f"{live_sum['total_analyzed']:,}",
-                f"${live_sum['total_amount_analyzed']:,.2f} total volume",
-            ),
-            (
-                "Flagged Suspicious",
-                f"{live_sum['suspicious_count']:,}",
-                f"{live_sum['pending_review_count']:,} pending analyst review",
-            ),
-        ]
+    st.markdown(
+        """
+        <div class="fg-home-section">
+            <div class="fg-home-kicker">About FraudGuard AI</div>
+            <h2>Built for clearer, more confident fraud review</h2>
+            <p>
+                FraudGuard AI is a decision-support project for credit-card transaction risk.
+                It transforms practical transaction details into a fraud probability, highlights
+                the factors influencing that score, and keeps analysts in control of final decisions.
+                Sensitive payment credentials are not requested.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    col_left, col_right = st.columns([1.15, 1.0])
+    home_stats = [
+        (
+            "Transactions in Dataset",
+            f"{ds_stats['total_transactions']:,}",
+            "Sparkov model development data",
+        ),
+        (
+            "Historical Fraud Rate",
+            f"{ds_stats['fraud_rate_pct']:.3f}%",
+            f"{ds_stats['fraud_transactions']:,} labeled fraud records",
+        ),
+        (
+            "Transactions Analyzed",
+            f"{live_sum['total_analyzed']:,}",
+            f"${live_sum['total_amount_analyzed']:,.2f} total value",
+        ),
+        (
+            "Flagged for Review",
+            f"{live_sum['suspicious_count']:,}",
+            f"{live_sum['pending_review_count']:,} awaiting analyst review",
+        ),
+    ]
+    stats_markup = "".join(
+        f'<article class="fg-home-stat"><div class="fg-home-stat-label">{label}</div>'
+        f'<div class="fg-home-stat-value">{value}</div>'
+        f'<div class="fg-home-stat-note">{note}</div></article>'
+        for label, value, note in home_stats
+    )
+    st.markdown(
+        f'<div class="fg-home-stat-grid">{stats_markup}</div>',
+        unsafe_allow_html=True,
+    )
 
-    with col_left:
-        st.markdown("### Fraud Rate by Hour of Day")
-        st.caption("Historical dataset pattern: fraud risk spikes sharply during late-night hours (22:00–03:59).")
-        hour_df = pd.DataFrame(ds_stats["fraud_by_hour"])
-        hour_chart = (
-            alt.Chart(hour_df)
-            .mark_area(
-                line={"color": "#2DD4BF", "width": 2.5},
-                color=alt.Gradient(
-                    gradient="linear",
-                    stops=[
-                        alt.GradientStop(color="rgba(45, 212, 191, 0.45)", offset=0),
-                        alt.GradientStop(color="rgba(45, 212, 191, 0.03)", offset=1),
-                    ],
-                    x1=1,
-                    x2=1,
-                    y1=1,
-                    y2=0,
-                ),
-            )
-            .encode(
-                x=alt.X("hour:O", title="Hour of Day (24h)"),
-                y=alt.Y("fraud_rate_pct:Q", title="Fraud Rate (%)"),
-                tooltip=[
-                    alt.Tooltip("hour:O", title="Hour"),
-                    alt.Tooltip("fraud_rate_pct:Q", title="Fraud Rate (%)", format=".3f"),
-                    alt.Tooltip("fraud:Q", title="Fraud Count", format=","),
-                    alt.Tooltip("total:Q", title="Total Txns", format=","),
-                ],
-            )
-            .properties(height=300)
-        )
-        st.altair_chart(hour_chart, width="stretch")
+    st.markdown(
+        """
+        <div class="fg-home-section">
+            <div class="fg-home-kicker">What you can do</div>
+            <h2>Tools for the full fraud-review workflow</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    feature_cards = [
+        ("◈", "AI Fraud Detection", "Score realistic transaction details with a trained model and a clear risk tier."),
+        ("✳", "SHAP Explainable AI", "See the top factors behind a prediction and whether they raise or lower risk."),
+        ("↗", "Transaction Monitoring", "Review analyzed activity, retain an audit trail, and record analyst decisions."),
+        ("▥", "Fraud Analytics", "Explore historical patterns, dataset statistics, and model evaluation metrics."),
+    ]
+    feature_markup = "".join(
+        f'<article class="fg-home-card"><div class="fg-home-icon">{icon}</div>'
+        f'<h3>{title}</h3><p>{description}</p></article>'
+        for icon, title, description in feature_cards
+    )
+    st.markdown(
+        f'<div class="fg-home-feature-grid">{feature_markup}</div>',
+        unsafe_allow_html=True,
+    )
 
-    with col_right:
-        st.markdown("### Online vs. In-Store Risk")
-        st.caption("Comparison of card-not-present online channels versus physical POS categories.")
-        chan_df = pd.DataFrame(ds_stats["online_vs_instore"])
-        chan_chart = (
-            alt.Chart(chan_df)
-            .mark_bar(cornerRadiusTopLeft=8, cornerRadiusTopRight=8, size=56)
-            .encode(
-                x=alt.X("channel:N", title="Payment Channel"),
-                y=alt.Y("fraud_rate_pct:Q", title="Fraud Rate (%)"),
-                color=alt.Color(
-                    "channel:N",
-                    scale=alt.Scale(domain=["Online", "In-Store"], range=["#FB7185", "#14B8A6"]),
-                    legend=None,
-                ),
-                tooltip=[
-                    alt.Tooltip("channel:N", title="Channel"),
-                    alt.Tooltip("fraud_rate_pct:Q", title="Fraud Rate (%)", format=".3f"),
-                    alt.Tooltip("avg_amount:Q", title="Avg Amount ($)", format=",.2f"),
-                    alt.Tooltip("total:Q", title="Transactions", format=","),
-                ],
-            )
-            .properties(height=300)
-        )
-        st.altair_chart(chan_chart, width="stretch")
+    st.markdown(
+        """
+        <div class="fg-home-section">
+            <div class="fg-home-kicker">How it works</div>
+            <h2>From transaction details to informed review</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    steps = [
+        ("01", "Enter details", "Provide the transaction amount, category, time, and relevant context."),
+        ("02", "Build signals", "The backend validates the request and derives model-ready features."),
+        ("03", "Score risk", "The trained XGBoost pipeline returns a fraud probability and risk tier."),
+        ("04", "Explain & review", "SHAP highlights influential features; analysts decide what happens next."),
+    ]
+    steps_markup = "".join(
+        f'<article class="fg-home-step"><div class="fg-home-step-number">STEP {number}</div>'
+        f'<h3>{title}</h3><p>{description}</p></article>'
+        for number, title, description in steps
+    )
+    st.markdown(
+        f'<div class="fg-home-step-grid">{steps_markup}</div>',
+        unsafe_allow_html=True,
+    )
 
-    st.divider()
-    st.markdown("### Recent Analyzed Transactions")
-    if ok_history and history_payload.get("transactions"):
-        hist_df = pd.DataFrame(history_payload["transactions"]).head(8)
-        display_cols = [
-            "id",
-            "transaction_datetime",
-            "merchant_label",
-            "category_label",
-            "payment_channel",
-            "amount",
-            "fraud_probability",
-            "risk_level",
-            "result",
-            "review_status",
-        ]
-        st.dataframe(
-            hist_df[display_cols].rename(
-                columns={
-                    "id": "Transaction ID",
-                    "transaction_datetime": "Txn Time",
-                    "merchant_label": "Merchant",
-                    "category_label": "Category",
-                    "payment_channel": "Channel",
-                    "amount": "Amount ($)",
-                    "fraud_probability": "Fraud Prob.",
-                    "risk_level": "Risk Tier",
-                    "result": "Prediction",
-                    "review_status": "Review Status",
-                }
-            ),
-            width="stretch",
-            hide_index=True,
-        )
-    else:
-        st.info("No transactions analyzed yet. Open **Transaction Analyzer** to run your first prediction.")
+    st.markdown(
+        """
+        <div class="fg-home-section">
+            <div class="fg-home-kicker">Technology</div>
+            <h2>Modern tools, connected end to end</h2>
+            <p>A lightweight web interface backed by typed APIs, machine learning, explainability, and persistent review data.</p>
+            <div class="fg-home-tech">
+                <span>Streamlit</span><span>FastAPI</span><span>Python</span>
+                <span>XGBoost</span><span>Scikit-learn</span><span>SHAP</span>
+                <span>Pandas</span><span>SQLite</span><span>Altair</span>
+            </div>
+        </div>
+        <footer class="fg-home-footer">
+            <strong>Important:</strong> FraudGuard AI provides probabilistic decision support, not a definitive fraud determination.
+            A suspicious score is not proof of fraud. All alerts require appropriate human review, and SHAP values explain model
+            behavior rather than real-world intent.
+        </footer>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # =============================================================================
 # PAGE 2: TRANSACTION ANALYZER
