@@ -1,7 +1,11 @@
 venv/
+*_backup.joblib
+*_backup.json
 __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
 .DS_Store
 datasets/creditcard.csv
+datasets/credit_card_transactions.parquet
+data/
